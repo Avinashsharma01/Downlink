@@ -1,0 +1,74 @@
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-venv desktop-file-utils libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/python" -m pip install uv==0.11.32 ruff==0.17.8
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Check source and run tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          uv sync --locked --python 3.12
+          ruff check downlink tests scripts packaging
+          .venv/bin/python -m unittest discover -v
+      - name: Build release files
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            test -s "docs/releases/$GITHUB_REF_NAME.md"
+            scripts/build-release.sh "$GITHUB_REF_NAME"
+          else
+            scripts/build-release.sh
+          fi
+      - name: Verify checksums and test the installer
+        run: scripts/test-install.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: downlink-linux
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: downlink-linux
+          path: release
+      - name: Publish the tested files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd "release/$GITHUB_REF_NAME" && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" "release/$GITHUB_REF_NAME/"* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Downlink $GITHUB_REF_NAME" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md"

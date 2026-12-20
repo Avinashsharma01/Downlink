@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Downlink
+GenericName=Media downloader
+Comment=Inspect streams, queue downloads and export clips with yt-dlp
+Icon=downlink-yt
+Exec=downlink
+Terminal=false
+StartupWMClass=Downlink
+Categories=Network;FileTransfer;
+Keywords=yt-dlp;FFmpeg;playlist;captions;media;

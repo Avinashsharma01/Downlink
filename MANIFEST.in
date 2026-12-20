@@ -1,0 +1,5 @@
+include LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md PLan.md run.sh uv.lock
+recursive-include packaging *.py *.desktop *.svg
+recursive-include scripts *.sh *.py
+recursive-include tests *.py
+recursive-include docs *.md *.png
