@@ -61,7 +61,15 @@ To verify a download, save `SHA256SUMS` alongside it and run `sha256sum --ignore
 3. Choose the output type and destination. Select **Download** for a single job or **Ctrl+B** to plan several jobs.
 4. Follow progress in **Queue**. Open **Media library** to play the result or export a clip.
 
-Check **Engine & tools** if a dependency is missing. Some sites need a JavaScript runtime such as Deno or Node.js. See the [user guide](docs/usage.md) for captions, batch settings, watchlists and advanced options.
+## User guide
+
+The [illustrated user guide](docs/usage.md) walks through the app from your first link to a finished file. In builds with a **User guide** button under **Engine & tools**, press **F1** to open it in your browser. For the v0.2.0 installers, use the links below.
+
+- [Save an MP3, subtitles or a thumbnail](docs/usage.md#choose-an-output)
+- [Pick audio tracks, cut a clip or select playlist entries](docs/usage.md#choose-streams-captions-and-clips)
+- [Plan multiple outputs](docs/usage.md#plan-multiple-outputs) and [manage the queue](docs/usage.md#queue-and-history)
+- [Follow a channel](docs/usage.md#follow-channels-and-playlists) or [convert a local file](docs/usage.md#work-with-existing-media)
+- [Keyboard shortcuts](docs/usage.md#keyboard-shortcuts) and [troubleshooting](docs/usage.md#troubleshooting)
 
 ## Limits and privacy
 

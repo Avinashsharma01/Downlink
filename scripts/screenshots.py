@@ -6,8 +6,10 @@ from pathlib import Path
 from PySide6.QtWidgets import QApplication
 
 from downlink.batch import Planner
+from downlink.editor import Customize
 from downlink.studio import Inspect
 from downlink.style import theme
+from downlink.watchlist import FeedDialog
 from downlink.window import Window
 
 
@@ -66,7 +68,27 @@ with tempfile.TemporaryDirectory() as tmp:
     d.cancel.setText("Close")
     d.table.selectRow(2)
     capture(d, "studio")
+    d.tabs.setCurrentIndex(1)
+    d.sliders[0].setValue(15)
+    d.sliders[1].setValue(45)
+    d.precise.setChecked(True)
+    capture(d, "clip")
     d.close()
+    settings = Customize(w.home, [["--output", "%(title)s [%(id)s].%(ext)s"], ["--limit-rate", "2M"]])
+    capture(settings, "customize")
+    settings.close()
+    watch = FeedDialog(
+        w.watchlist,
+        {
+            "name": "Example Films",
+            "url": "https://example.org/films",
+            "folder": "/home/demo/Downloads/Films",
+            "format": "1080p",
+            "limit": 1,
+        },
+    )
+    capture(watch, "watch")
+    watch.close()
     w.home.sources.appendPlainText(
         "https://example.org/film/field-recordings\nhttps://example.org/film/coast-at-dawn"
     )

@@ -27,6 +27,8 @@ from .storage import Store
 from .style import INK, MINT, SOFT, box, button, confirm, field, glyph, label, row, vector
 from .watchlist import Watchlist
 
+GUIDE_URL = "https://github.com/Avinashsharma01/Downlink/blob/main/docs/usage.md"
+
 
 class Window(Queue, QWidget):
     def __init__(self, path=None):
@@ -97,6 +99,7 @@ class Window(Queue, QWidget):
         sl.addWidget(label("yt-dlp   " + VERSION, "caption"))
         nav.addWidget(status)
         for key, fn in [
+            ("F1", self.open_guide),
             ("Ctrl+L", self.focus_link),
             ("Ctrl+Return", self.start_shortcut),
             ("Ctrl+,", self.home.edit),
@@ -295,9 +298,15 @@ class Window(Queue, QWidget):
             self.store.delete(item.text())
             self.refresh_profiles()
 
+    def open_guide(self):
+        if not QDesktopServices.openUrl(QUrl(GUIDE_URL)):
+            text_dialog(self, "Open the user guide in your browser", GUIDE_URL)
+
     def tools_page(self):
         page, p = box(gap=16)
-        p.addWidget(label("Engine & tools", "title"))
+        guide = button("User guide", self.open_guide, "link")
+        guide.setToolTip("Open the user guide on GitHub in your browser (F1)")
+        row(p, label("Engine & tools", "title"), None, guide)
         card, c = box(margin=22, gap=14, role="card")
         row(c, label("yt-dlp", "section"), label(VERSION, "pill"), None)
         c.addWidget(
@@ -336,6 +345,7 @@ class Window(Queue, QWidget):
         p.addSpacing(12)
         p.addWidget(label("Keyboard shortcuts", "section"))
         for key, title in [
+            ("F1", "Open the online user guide"),
             ("Ctrl + L", "Focus sources"),
             ("Ctrl + Enter", "Queue download from the new download page"),
             ("Ctrl + ,", "Advanced options"),

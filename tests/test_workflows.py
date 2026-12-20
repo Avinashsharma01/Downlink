@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QPushButton
 
 from downlink.batch import Planner, make_jobs
 from downlink.model import Job
@@ -27,6 +28,25 @@ class Workflows(unittest.TestCase):
         self.addCleanup(self.w.close)
         self.job = Job(["https://demo.invalid/media"], self.root)
         self.w.home.load(self.job)
+
+    def test_user_guide(self):
+        self.w.show()
+        app.processEvents()
+        with patch("downlink.window.QDesktopServices.openUrl", return_value=True) as launch:
+            QTest.keyClick(self.w, Qt.Key_F1)
+            launch.assert_called_once()
+            url = launch.call_args.args[0]
+            self.assertEqual(
+                url.toString(), "https://github.com/Avinashsharma01/Downlink/blob/main/docs/usage.md"
+            )
+            self.w.show_page(4)
+            launch.return_value = False
+            with patch("downlink.window.text_dialog") as fallback:
+                guide = next(b for b in self.w.findChildren(QPushButton) if b.text() == "User guide")
+                guide.click()
+                self.assertEqual(launch.call_count, 2)
+                self.assertEqual(fallback.call_args.args[-1], url.toString())
+        self.assertEqual(self.w.home.job().sources, self.job.sources)
 
     def test_batch_duplicate_and_profiles(self):
         self.w.store.save("Custom", self.job)

@@ -1,54 +1,211 @@
 # Downlink user guide
 
-[Installation](../README.md#install) · [Quick start](#quick-start) · [Advanced usage and privacy](#advanced-usage-and-privacy)
+Downlink lets you choose what to save from a link, track downloads and edit files on your computer. This guide covers **Downlink 0.2.0 for Linux**. The screenshots use example links. Follow along with a video you own or have permission to download.
 
-## Choose streams, captions and clips
+[Install Downlink](../README.md#install) · [First download](#quick-start) · [Keyboard shortcuts](#keyboard-shortcuts) · [Troubleshooting](#troubleshooting)
 
-![Source Studio with sample stream metadata](images/studio.png)
-
-Open **Inspect** or press **Ctrl+I**. Source Studio previews up to 100 entries. Filter streams by type or search for an ID, codec, language or resolution. Select a video-only stream to choose an audio track. Transfer estimates include the selected pair and use file size or bitrate when available. They exclude temporary processing space and may differ from the final file size.
-
-Use **Clip** to select a chapter or enter start and end times. Enable keyframe creation for more precise cuts. Use **Captions** to choose human or automatic tracks. To combine settings, click **Keep and continue** on each tab you want, then **Apply choices**. The draft's Advanced options show the resulting arguments. A single choice can be applied directly.
-
-For one playlist, search titles and uploaders, check the entries and apply the selection. **Load streams** requests the chosen entry through the original playlist. Choosing its stream or clip narrows the job to that entry. When inspecting multiple independent links, format choices apply to the entire draft. IDs can vary by source.
-
-## Plan multiple outputs
-
-![Batch planner showing two sample sources, a duplicate and two outputs](images/batch.png)
-
-Paste or drop URLs, import a text list or load saved info JSON. Open **Batch planner** with **Ctrl+B** for pasted links. Select any combination of current settings, MP3, info JSON and stored profiles. Two links and three outputs produce six separate jobs. Each output uses its own settings. A playlist remains one job per output so playlist-level options stay together.
-
-- Exact duplicate links are unchecked by default, including matches in the queue or known single-source history with recorded files. **All** includes them again. History matching depends on retained source data and does not prove the file still exists.
-- Separate folders create a timestamped batch directory and a numbered subfolder per output. Disable this for custom paths or filename templates. Overlapping destinations, CLI work, archives and sensitive operations run separately.
-- The queue starts with two slots. Choose one to six and select any job to see its activity. Pausing holds new starts. Cancel affects the selected job. Job-level retries are opt-in, wait ten seconds and exclude shared or custom operations. They supplement the engine's own retry settings.
-- Schedule a one-time batch in local time. Keep the app open. Quitting marks unfinished jobs interrupted on next launch. These batches do not automatically resume.
-
-## Follow channels and playlists
-
-**Watchlist** (Ctrl+5) saves a public URL, output, folder and check limit. Manual mode is the default. **Check now** downloads unseen entries from the first 1–100 positions in source order. The initial check can download the entire chosen window. Each watch has an independent yt-dlp archive. Changing the format retains the archive.
-
-Hourly, six-hour, daily and weekly checks are opt-in. They run while the app is open and dispatch is enabled. An overdue watch can run after reopening. No background service is installed. The saved URL is stored in plain text, so use public URLs without secrets. Removing a watch leaves media and its archive intact.
-
-## Work with existing media
-
-**Media library** (Ctrl+4) lists file paths recorded for managed downloads and local exports. Filter by type or find missing files. Play media with the system player, reveal a folder, or open **Media tools** for stream details and FFmpeg export. **Open local file** works without a prior download.
-
-Export a clip, H.264 video, smaller 720p video, MKV stream copy, MP3, M4A, FLAC, WAV or JPEG frame. Each export requires a new filename. Stopping FFmpeg may leave a partial copy. Clearing history removes library records and leaves the files on disk.
+| I want to… | Go to |
+| --- | --- |
+| Save an MP3, subtitles or a thumbnail | [Choose an output](#choose-an-output) |
+| Pick a language, save a clip or select playlist entries | [Source studio](#choose-streams-captions-and-clips) |
+| Set filenames, limit speed or reuse settings | [Customize and save a profile](#customize-and-save-a-profile) |
+| Save both video and audio for several links | [Batch planner](#plan-multiple-outputs) |
+| Schedule, reorder, cancel or retry a job | [Queue and history](#queue-and-history) |
+| Track new uploads | [Watchlist](#follow-channels-and-playlists) |
+| Convert a local file or capture a frame | [Media library](#work-with-existing-media) |
+| Import a configuration or use yt-dlp flags | [Advanced options and privacy](#advanced-usage-and-privacy) |
 
 ## Quick start
 
-1. Paste links one per line, import a text batch or choose an info JSON file. Enable playlist mode for links that point to both a video and a playlist.
-2. **Inspect** requests metadata and displays up to 100 entries, formats and subtitle languages. Picking a format applies the selector to the whole job. Different playlist entries can have different formats.
-3. Choose Video, Audio, Subtitles or Metadata and a destination. Preferred resolution is a sorting preference. Use **Customize** for strict format expressions, time ranges, filters, playlist positions, output names and embedding.
-4. **Advanced options** searches all 394 spellings in the 2026.12.12 parser. Double-click an entry to configure it. Drag applied entries to reorder them. The 31 deprecated registrations only produce warnings. The editor handles syntax and basic types. yt-dlp validates the final combination.
-5. **Command** shows a masked POSIX preview. **Simulate** asks yt-dlp to simulate and print the selection. Account changes, commands and other explicitly requested actions may still occur. **Download** keeps all input links in one job. Use the batch planner to split them into parallel jobs.
-6. Pause dispatch to reorder waiting jobs. Cancel stops the active job. **History → Load for retry** restores settings for review. Start again to resume when yt-dlp and the source permit it. Clear history to forget records without deleting media.
-7. Save settings as a profile for use with other sources. Profiles exclude links and block known private options. Config import accepts UTF-8 flag lists with shell-style quoting. It removes comments and rejects unrecognized options without modifying the current list. Export writes only the advanced option list.
+1. Open **Downlink** from your application menu. On the first launch after a Debian installation, allow time for setup to download dependencies.
+2. Choose **New download**. Paste one video URL into **Source**. Leave **Download full playlist** unchecked for a single video.
+3. Select **Video**. Start with **Best available** and **Automatic**, or try **1080p** and **MP4** as shown below. Preferred quality guides the selection. Actual resolution depends on the source.
+4. Click **Browse** beside **Save to** and choose a folder you can write to.
+5. Click **Download**. Downlink opens **Queue**. Select your job to see progress and messages under **Activity**.
+6. When the job finishes, open **History**, select it and click **Open folder**. To play a recorded video, open **Media library**, select it and click **Play**.
+
+![New download with a single example URL, 1080p preference, MP4 container and a Downloads folder](images/downlink.png)
+
+**Starting another download?** The **Paste** button appends links. To replace the list, press **Ctrl+L** and then **Ctrl+V**. This keeps the output settings. Check **Advanced options** for any clip, playlist or format choices left from the previous job.
+
+## Choose an output
+
+On **New download**, select one output, check the folder, then click **Download**.
+
+| Goal | Settings |
+| --- | --- |
+| Listen offline | Choose **Audio**, set **Format** to **MP3** and **Audio quality** to **192K**. Use **M4A**, **Opus**, **FLAC** or **WAV** if your player or editor needs another format. |
+| Save a separate subtitle file | Choose **Subtitles**, select a language and choose **SRT**. Enable **Include automatic captions** if you also want machine-generated tracks. This mode skips the video. |
+| Save the cover image | Choose **Metadata → Thumbnail**. Leave **Comments** at **Video only**. |
+| Save details about the source | Choose **Metadata → Info JSON** or **All files** for JSON, description and thumbnail. **Include comments** also requests comments in the JSON when available. |
+| Put captions inside a video | Stay in **Video** and follow [the captions steps](#add-captions-to-a-video). |
+
+FFmpeg handles merging, clipping and conversion. Check **Engine & tools** for both `ffmpeg` and `ffprobe` if these tasks fail.
+
+## Choose streams, captions and clips
+
+Paste a link and click **Inspect** or press **Ctrl+I**. **Source studio** loads the available choices. Applying a choice returns you to **New download**. Click **Download** when ready.
+
+### Pick a video and audio track
+
+1. On **Streams**, filter by resolution, codec, language or format ID.
+2. Choose a row. If **Audio** says `none`, use **Pair audio** to select a sound track. A row with both video and audio already has sound.
+3. Check the estimated transfer size and free space, then click **Use format**. Allow extra space for temporary files.
+
+![Video-only format 137 paired with English audio 140 in Source studio](images/studio.png)
+
+In this example, `137+140` combines a 1080p picture with English audio. Format IDs vary across sources. Inspect one link at a time for precise choices because the selected format applies to every link in the draft.
+
+### Add captions to a video
+
+1. In **Video** mode, open **Inspect → Captions**.
+2. Search for a language and check the tracks you want. Availability varies by source.
+3. Check **Embed in media when supported** to include the tracks in the video container. Leave it off to save separate files.
+4. Click **Use captions**, review the destination and click **Download**.
+
+### Save a 30-second clip
+
+1. Open **Inspect → Clip**. Select a chapter or choose **Custom range**.
+2. Set **Start** to `00:00:15` and **End** to `00:00:45`. The end is a position in the original video. It must be within the source duration.
+3. For more accurate boundaries, enable **Force keyframes at cuts**. Re-encoding takes longer.
+4. Click **Apply clip**, then **Download**. The default clip filename includes the time range.
+
+![Clip settings for the section from 15 seconds through 45 seconds](images/clip.png)
+
+**Combine choices in one visit.** Click **Keep and continue** on each tab you want to include, including the last one. For example, keep **Streams**, then **Clip**, then **Captions**. Check the **Included** list and click **Apply choices**. **Clear** discards the choices held in this dialog.
+
+### Download part of a playlist
+
+1. Paste a single playlist URL and check **Download full playlist** so Downlink treats links that also identify a video as playlists.
+2. Open **Inspect → Playlist**. Search by title or uploader and check the entries you want. **Select visible** and **Clear visible** affect the filtered list.
+3. Review the total selected, click **Use selection**, then **Download**.
+
+Inspection previews up to 100 entries. If you know the positions, use **Customize → Playlist items** and enter `1,3,5` to choose the first, third and fifth items.
+
+For a specific stream from **one** entry, select that entry at the top of Source studio and click **Load streams** when offered. Applying its stream or clip limits the job to that entry.
+
+## Customize and save a profile
+
+Open **New download → Customize**. For example, give each file a readable name with a unique source ID and limit the transfer rate.
+
+![Customize output with a title and ID filename template and a 2M speed limit](images/customize.png)
+
+1. In **Filename template**, enter `%(title)s [%(id)s].%(ext)s`. Downlink fills in the title, source ID and actual extension.
+2. In **Speed limit**, enter `2M` to request about 2 MiB per second. Leave a field empty to omit that setting.
+3. Click **Apply settings**. Open **Command** to review the generated arguments.
+4. Click **Save profile**, enter a name such as `Travel videos` and confirm.
+5. For your next download, paste the new links, open **Profiles**, select the name and click **Apply profile**. Confirm the replacement and check **Save to** before starting.
+
+Profiles keep the output settings and destination. Your current links stay in place when you apply a profile. Remove source-specific format IDs and clip ranges before saving a general-purpose profile. Downlink blocks known private arguments from saved profiles.
+
+## Plan multiple outputs
+
+Use **Download** to process all pasted links together in one job. Use **Batch planner** to give each link its own jobs and track them separately.
+
+1. Paste two different URLs, one per line, or use **Import file** with a UTF-8 text list. Choose **Video** and a destination.
+2. Press **Ctrl+B**. Review **Sources**. **New only** skips exact repeats and recognized queue or history matches. Check a skipped link manually if you need another copy.
+3. Under **Outputs**, check **Current settings** and **MP3 audio**. Two links × two outputs gives **four jobs**. Additional presets and saved profiles use their own settings.
+4. Keep **Separate folders for parallel downloads** checked to create a timestamped batch folder with one subfolder per job. Turn it off if you use a custom filename template or path.
+5. Optionally check **Start at** and choose a future local time. Under **On failure**, choose up to three extra attempts. Eligible failed jobs wait ten seconds between attempts.
+6. Confirm the job count and click **Add to queue**.
+
+![Batch planner showing a skipped duplicate, two selected links and four jobs](images/batch.png)
+
+A playlist counts as one source per output. Duplicate detection uses saved information and cannot tell whether you moved or deleted a file.
+
+## Queue and history
+
+| Action | What to do |
+| --- | --- |
+| Change concurrency | In **Queue**, choose **1 at once** through **6 at once**. The default is two. Jobs sharing a folder or archive may run one at a time. |
+| Reorder waiting jobs | Select **Pause queue**, choose a waiting row and use **Up** or **Down**. Click **Resume queue** when ready. Running jobs continue during a pause. |
+| Start a scheduled job early | Select the scheduled row while the queue is enabled and click **Start now**. It starts when a slot and the destination are available. |
+| Stop a job | Select the row and click **Cancel**. A partial file may remain. |
+| Retry a job | Open **History → Details** to read the result. Click **Load for retry** if available, review the settings and click **Download** again. Resuming depends on the source and yt-dlp. |
+| Find a saved file | Search **History** by source, filename, folder, date or status. Select **Open folder**. |
+
+Keep Downlink open for scheduled batches. Closing it interrupts unfinished jobs. Review them in **History** after restarting. **Clear history** removes finished records and their media library entries. It leaves files, watches and watch archives on disk.
+
+## Follow channels and playlists
+
+**Check now downloads files.** Start with one entry so you can check the result before enabling a schedule.
+
+1. Open **Watchlist → Add watch**. Enter a name and a public channel or playlist URL without tracking parameters or private tokens.
+2. Choose a folder, select the preferred output, set **First entries to check** to **1** and leave **Download schedule** at **Manual only**.
+3. Click **Save watch**. Select the watch, click **Check now** and open **Queue** to see the job.
+4. After checking the result, use **Settings** to increase the limit or select **Hourly**, **Every 6 hours**, **Daily** or **Weekly**.
+
+![A manual watch set to check the first entry and prefer 1080p](images/watch.png)
+
+Downlink checks the first entries in the order supplied by the source. It skips live and upcoming items. Each watch keeps an archive of downloaded items. Changing the output keeps that archive, so previously saved items stay skipped.
+
+Scheduled checks run while Downlink is open and the queue is enabled. An overdue check can run after reopening. Choose **Manual only** to stop recurring checks. **Remove** deletes the watch and keeps its media and archive.
+
+## Work with existing media
+
+Press **Ctrl+4**. Select a recorded file and click **Media tools**, or click **Open local file** to choose a file from your computer. Wait for the stream details to appear.
+
+| Goal | Choose under **Export a copy** | Time fields |
+| --- | --- | --- |
+| Make a shorter MP4 | **MP4 · H.264 + AAC** | Start `00:00:15`, end `00:00:45` |
+| Reduce resolution for sharing | **MP4 · Share at 720p** | Leave both blank for the whole file |
+| Extract audio | **MP3 · 192 kbps** | Leave both blank or enter a range |
+| Save a still image | **JPEG · Frame at start** | Enter the desired timestamp in **Start** |
+| Keep original streams | **MKV · Copy streams** | Cuts follow keyframes |
+
+Click **Export copy** and choose a **new filename** with the correct extension. The original stays in place. **Stop export** can leave an incomplete copy. Use **Refresh** in the library after moving files.
 
 ## Advanced usage and privacy
 
-- CLI mode omits media presets and automatic progress formatting. Use Advanced options to build the job. The selected folder is the working directory. The runner accepts interactive format and filter replies and masked password prompts. Explicit stdin sources such as `-a -` prompt for a file. Explicit `-o -` prompts for a new binary output file. Avoid combining stdin data with prompts.
-- Configuration discovery and plugins are off by default. Enable them separately in Advanced options only for trusted local content. Review imported settings before use. Hooks, plugins, executable paths and external tools can run code with your user permissions. The runner is not a sandbox.
-- SQLite lives in the Qt app data directory, normally `~/.local/share/Downlink/library.sqlite` on Linux. It stores profiles, host names, destination paths, recorded output paths and job status. Simple job snapshots can include plain HTTP(S) URLs. Jobs with query strings, credentials or advanced settings can be reloaded only in the same session. Interrupted jobs never auto-run on restart. Saved watches have independent recurring schedules. Their archives are kept alongside the database in the archives directory.
-- Job logs are bounded, kept in memory and filtered for known private values. Treat diagnostics and generated metadata as sensitive. Redaction cannot recognize every site-specific secret. External tools and files written by yt-dlp have separate privacy behavior.
-- Engine & tools displays detected dependencies and runs lookup commands. Update the pinned version in pyproject.toml and regenerate the lock file when upgrading. yt-dlp's self-update options are subject to package-install restrictions.
+### Add or remove a yt-dlp option
+
+1. Click **Advanced options** or press **Ctrl+,**. Search for `--limit-rate` and double-click the result.
+2. Enter `2M` and click **Add option**. If you already set the limit in **Customize**, select it in the applied list and use **Edit** instead.
+3. Use **Up**, **Down** or drag to reorder entries. Downlink applies them after the preset. Use **Remove** to drop one entry or **Reset all** to clear the list and turn off native configuration and plugins.
+4. Click **Apply options**, then **Command** to review the masked preview. For ordinary media presets, **Simulate** shows the selection in **Queue → Activity** without saving the media.
+
+The editor recognizes 394 option spellings in the bundled yt-dlp version. The 31 deprecated registrations issue warnings. yt-dlp checks the final combination when the job runs.
+
+### Import settings or run a CLI job
+
+- **Advanced options → Import** appends a UTF-8 yt-dlp configuration after confirmation. Shell-style quoting is supported. Comments and formatting are discarded. **Export** writes only the advanced option list.
+- **New download → Import file** accepts a text list of links or a saved info JSON file. A JSON import adds `--load-info-json` to the advanced options. Remove it before returning to ordinary links.
+- **CLI** uses the selected folder as its working directory and omits media presets and automatic progress formatting. Configure the flags, then click **Run job**. A file input such as `-a -` prompts for a file. Binary output with `-o -` prompts for a new destination. Avoid combining file input with interactive prompts.
+- Open **Engine & tools → CLI help** for the bundled engine's reference. Look in **Queue → Activity** for the output.
+
+### Protect your data
+
+Only use configurations and plugins you trust. Native configuration discovery and plugins start disabled. Hooks and external tools can run commands with your permissions, even during simulation.
+
+Downlink normally stores history and profiles in `~/.local/share/Downlink/library.sqlite` and watch archives in the adjacent `archives` folder. Simple jobs can retain URLs. Watch URLs are stored in plain text. Logs stay in memory and masking has limits. Remove private URLs, account details and local paths before sharing screenshots, logs or metadata.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| **Ctrl+L** | Focus and select all source links |
+| **Ctrl+Enter** | Start the job from New download |
+| **Ctrl+I** | Open Source studio |
+| **Ctrl+B** | Open Batch planner |
+| **Ctrl+,** | Edit advanced options |
+| **Ctrl+1** / **Ctrl+2** / **Ctrl+3** | New download / Queue / History |
+| **Ctrl+4** / **Ctrl+5** | Media library / Watchlist |
+| **F1** | Open this online guide in builds with the **Engine & tools → User guide** button |
+
+## Troubleshooting
+
+| Symptom | Try this |
+| --- | --- |
+| The app does not open after setup | Launch `downlink` in a terminal, or `~/.local/bin/downlink` for a per-user installation. Check the setup message, internet access and Python venv installation. |
+| A format is unavailable on the next link | In **Advanced options**, remove the previous `--format` selection and click **Apply options**. Inspect the new link separately. |
+| A clip range or playlist selection keeps returning | Remove `--download-sections` or `--playlist-items` in **Advanced options**. Check the filename template and **Download full playlist** too. |
+| A video has no sound | Inspect **Streams** and choose a row with audio or pair a sound track. Check FFmpeg in **Engine & tools**. |
+| No subtitles were saved | Inspect **Captions** to see what the source offers. Check the language and try automatic captions if available. |
+| A job says **Waiting for files** | Let the current job finish or choose separate destinations in the next batch. |
+| A finished job has no media file | Review **History → Details**. Simulation, metadata and subtitle jobs can finish without a video. A watch may have no new entries. |
+| **Load for retry** is disabled | Re-enter the link and settings. Jobs with private URLs or advanced settings can lose their retry data when the app closes. |
+| A source stops working | Check **History → Details** and **Engine & tools**. Some sites require Node.js or Deno. Check for a [new Downlink release](https://github.com/Avinashsharma01/Downlink/releases/latest) because Downlink uses its own yt-dlp package. |
+
+Still stuck? [Report an issue](https://github.com/Avinashsharma01/Downlink/issues/new/choose) with your Linux distribution, Downlink version, installation method and steps to reproduce. For sensitive reports, follow the [security policy](../SECURITY.md).
+
+[Back to the top](#downlink-user-guide) · [Update or uninstall](../README.md#update-or-remove)
