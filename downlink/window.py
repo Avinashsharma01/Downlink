@@ -33,7 +33,7 @@ GUIDE_URL = "https://github.com/Avinashsharma01/Downlink/blob/main/docs/usage.md
 class Window(Queue, QWidget):
     def __init__(self, path=None):
         super().__init__()
-        self.setWindowTitle("Downlink 0.2.0  ·  yt-dlp")
+        self.setWindowTitle("Downlink 0.2.1  ·  yt-dlp")
         self.setObjectName("canvas")
         self.resize(1120, 810)
         self.setMinimumSize(870, 570)

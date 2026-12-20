@@ -4,7 +4,7 @@
 <h1 align="center">Downlink</h1>
 <p align="center">A Linux desktop app for choosing streams, downloading playlists and editing local media with yt-dlp and FFmpeg.</p>
 <p align="center">
-  <a href="https://github.com/Avinashsharma01/Downlink/releases/latest"><img alt="Download 0.2.0" src="https://img.shields.io/badge/download-v0.2.0-66dfbf"></a>
+  <a href="https://github.com/Avinashsharma01/Downlink/releases/latest"><img alt="Download 0.2.1" src="https://img.shields.io/badge/download-v0.2.1-66dfbf"></a>
   <a href="https://github.com/Avinashsharma01/Downlink/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/Avinashsharma01/Downlink/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -28,29 +28,29 @@
 
 ## Install
 
-Choose **one** installer for [v0.2.0](https://github.com/Avinashsharma01/Downlink/releases/tag/v0.2.0). Downlink needs a graphical Linux desktop and an internet connection for setup. The installers fetch pinned Python dependencies from PyPI and verify their hashes. Downlink runs its own copy of yt-dlp.
+Choose **one** installer for [v0.2.1](https://github.com/Avinashsharma01/Downlink/releases/tag/v0.2.1). Downlink needs a graphical Linux desktop and an internet connection for setup. The installers fetch pinned Python dependencies from PyPI and verify their hashes. Downlink runs its own copy of yt-dlp.
 
 ### Debian or Ubuntu on x86-64
 
-Download the [Debian package](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.0/downlink-yt_0.2.0_amd64.deb). Open a terminal in the download folder and run the following on Debian 12 or Ubuntu 24.04 and newer.
+Download the [Debian package](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.1/downlink-yt_0.2.1_amd64.deb). Open a terminal in the download folder and run the following on Debian 12 or Ubuntu 24.04 and newer.
 
 ```sh
-sudo apt install ./downlink-yt_0.2.0_amd64.deb
+sudo apt install ./downlink-yt_0.2.1_amd64.deb
 ```
 
 Open **Downlink** from the application menu or run `downlink`. APT installs FFmpeg and the desktop libraries. The first launch sets up a private Python environment for your user in `~/.cache/downlink-yt`. Clearing this cache triggers setup again.
 
 ### Install for your user on Linux
 
-Download [Downlink-0.2.0-linux.pyz](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.0/Downlink-0.2.0-linux.pyz). Use Python 3.11–3.14 with `venv`, FFmpeg, FFprobe and Qt's system libraries. This installer needs compatible binary wheels for your platform. The tested target is x86-64 Linux with glibc 2.34 or newer.
+Download [Downlink-0.2.1-linux.pyz](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.1/Downlink-0.2.1-linux.pyz). Use Python 3.11–3.14 with `venv`, FFmpeg, FFprobe and Qt's system libraries. This installer needs compatible binary wheels for your platform. The tested target is x86-64 Linux with glibc 2.34 or newer.
 
 ```sh
-python3 Downlink-0.2.0-linux.pyz
+python3 Downlink-0.2.1-linux.pyz
 ```
 
 Run this as your regular user. The installer adds an application menu entry and `~/.local/bin/downlink`. It stores the app under `~/.local/share/downlink-yt`.
 
-**Other files** · [Python wheel](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.0/downlink_yt-0.2.0-py3-none-any.whl) · [Source distribution](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.0/downlink_yt-0.2.0.tar.gz) · [SHA-256 checksums](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.0/SHA256SUMS)
+**Other files** · [Python wheel](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.1/downlink_yt-0.2.1-py3-none-any.whl) · [Source distribution](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.1/downlink_yt-0.2.1.tar.gz) · [SHA-256 checksums](https://github.com/Avinashsharma01/Downlink/releases/download/v0.2.1/SHA256SUMS)
 
 To verify a download, save `SHA256SUMS` alongside it and run `sha256sum --ignore-missing -c SHA256SUMS`. Check that your filename appears with `OK`.
 
@@ -63,7 +63,7 @@ To verify a download, save `SHA256SUMS` alongside it and run `sha256sum --ignore
 
 ## User guide
 
-The [illustrated user guide](docs/usage.md) walks through the app from your first link to a finished file. In builds with a **User guide** button under **Engine & tools**, press **F1** to open it in your browser. For the v0.2.0 installers, use the links below.
+The [illustrated user guide](docs/usage.md) walks through the app from your first link to a finished file. In Downlink, open **Engine & tools** and click **User guide**, press **F1**, or use the links below.
 
 - [Save an MP3, subtitles or a thumbnail](docs/usage.md#choose-an-output)
 - [Pick audio tracks, cut a clip or select playlist entries](docs/usage.md#choose-streams-captions-and-clips)
@@ -87,7 +87,7 @@ Close Downlink and use the same installation method with a newer release to upda
 sudo apt remove downlink-yt
 
 # Per-user installation, from the folder containing the installer
-python3 Downlink-0.2.0-linux.pyz --uninstall
+python3 Downlink-0.2.1-linux.pyz --uninstall
 ```
 
 ## Run from source

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1](docs/releases/v0.2.1.md)
+
+- Add an illustrated user guide covering downloads, Source Studio, profiles, batch planning, watchlists and local media tools.
+- Add a **User guide** button under **Engine & tools** and an **F1** shortcut to open the guide in your browser, with a copyable URL dialog if no browser can be launched.
+
 ## [0.2.0](docs/releases/v0.2.0.md)
 
 - Inspect video and audio streams, subtitle languages, playlist entries and chapter boundaries in Source Studio.

@@ -1,6 +1,6 @@
 # Downlink user guide
 
-Downlink lets you choose what to save from a link, track downloads and edit files on your computer. This guide covers **Downlink 0.2.0 for Linux**. The screenshots use example links. Follow along with a video you own or have permission to download.
+Downlink lets you choose what to save from a link, track downloads and edit files on your computer. This guide covers **Downlink 0.2.1 for Linux**. The screenshots use example links. Follow along with a video you own or have permission to download.
 
 [Install Downlink](../README.md#install) · [First download](#quick-start) · [Keyboard shortcuts](#keyboard-shortcuts) · [Troubleshooting](#troubleshooting)
 
